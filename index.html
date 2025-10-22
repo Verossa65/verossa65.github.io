@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
-  <title>🛒 Мой Товарный Менеджер</title>
+  <title>📦 Мой Склад</title>
   <style>
     * {
       box-sizing: border-box;
@@ -11,174 +11,173 @@
     }
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      padding: 10px;
       margin: 0;
       color: #333;
       min-height: 100vh;
+      background: #f8f9fa;
     }
-    .container {
-      max-width: 100%;
-      margin: 0 auto;
+    .app-container {
+      display: flex;
+      height: 100vh;
     }
-    .instructions {
-      background: rgba(255,255,255,0.95);
-      border-radius: 16px;
-      padding: 20px;
-      margin: 20px 0;
-      font-size: 14px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    /* Боковое меню */
+    .sidebar {
+      width: 250px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 20px 0;
+      overflow-y: auto;
+      box-shadow: 3px 0 10px rgba(0,0,0,0.1);
     }
-    .instructions h3 {
-      margin-top: 0;
-      color: #4361ee;
+    .logo {
       text-align: center;
+      padding: 0 20px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+      margin-bottom: 20px;
+    }
+    .logo h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .menu-section {
+      margin-bottom: 15px;
+    }
+    .menu-section h3 {
+      padding: 10px 20px;
+      margin: 0;
+      font-size: 14px;
+      opacity: 0.8;
+      text-transform: uppercase;
+    }
+    .menu-item {
+      display: flex;
+      align-items: center;
+      padding: 12px 20px;
+      color: white;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+    .menu-item:hover, .menu-item.active {
+      background: rgba(255,255,255,0.2);
+    }
+    .menu-item i {
+      margin-right: 12px;
+      font-size: 16px;
+    }
+    /* Основной контент */
+    .main-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+    }
+    .page {
+      display: none;
+    }
+    .page.active {
+      display: block;
+    }
+    .page-header {
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid #e9ecef;
+    }
+    .page-header h2 {
+      margin: 0;
+      color: #495057;
+      font-size: 24px;
     }
     .btn-group {
       display: flex;
       gap: 10px;
       margin: 15px 0;
       flex-wrap: wrap;
-      justify-content: center;
     }
     .btn {
-      padding: 14px 20px;
+      padding: 10px 16px;
       border: none;
-      border-radius: 12px;
+      border-radius: 8px;
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.3s;
-      flex: 1;
+      transition: all 0.2s;
       min-width: 120px;
-      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
     }
-    .btn-primary {
-      background: #4361ee;
-      color: white;
+    .btn-primary { background: #4361ee; color: white; }
+    .btn-success { background: #4cc9f0; color: #212529; }
+    .btn-warning { background: #f72585; color: white; }
+    .btn-danger { background: #e63946; color: white; }
+    .btn-outline { background: transparent; border: 2px solid #4361ee; color: #4361ee; }
+    .btn:hover { transform: translateY(-1px); opacity: 0.9; }
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
     }
-    .btn-success {
-      background: #4cc9f0;
-      color: #212529;
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-bottom: 20px;
     }
-    .btn-warning {
-      background: #f72585;
-      color: white;
+    .stat-card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
     }
-    .btn-danger {
-      background: #e63946;
-      color: white;
-    }
-    .btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
-    }
-    .btn:active {
-      transform: translateY(0);
-    }
-    .excel-table {
+    .stat-card h3 { margin: 0 0 10px; color: #4361ee; font-size: 16px; }
+    .stat-card .value { font-size: 24px; font-weight: 700; color: #212529; }
+    table {
       width: 100%;
       border-collapse: collapse;
       background: white;
-      border-radius: 16px;
+      border-radius: 12px;
       overflow: hidden;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
     }
-    .excel-table th,
-    .excel-table td {
-      border: 1px solid #e2e8f0;
-      padding: 14px 10px;
-      text-align: center;
-      vertical-align: middle;
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #e9ecef;
+    }
+    th {
+      background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+      color: white;
+      font-weight: 600;
+    }
+    tr:hover td { background-color: #f8f9fa; }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 600;
+      color: #495057;
+    }
+    .form-control {
+      width: 100%;
+      padding: 10px;
+      border: 2px solid #dee2e6;
+      border-radius: 8px;
       font-size: 14px;
     }
-    .excel-table th {
-      background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
-      font-weight: 600;
-      color: white;
-      position: sticky;
-      top: 0;
-    }
-    .excel-table td {
-      min-height: 110px;
-      background: white;
-    }
-    .photo-cell {
-      min-width: 110px;
-      cursor: pointer;
-      position: relative;
-    }
-    .photo-cell img {
-      max-width: 100%;
-      max-height: 95px;
-      object-fit: contain;
-      border-radius: 10px;
-      border: 3px solid #f8f9fa;
-      transition: all 0.3s;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-    }
-    .photo-cell:hover img {
-      border-color: #4361ee;
-      transform: scale(1.02);
-    }
-    .photo-upload-overlay {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: rgba(67, 97, 238, 0.15);
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      transition: opacity 0.3s;
-    }
-    .photo-cell:hover .photo-upload-overlay {
-      opacity: 1;
-    }
-    .upload-icon {
-      font-size: 28px;
-      color: #4361ee;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.2);
-    }
-    .editable {
-      cursor: pointer;
-      padding: 10px !important;
-      border-radius: 8px;
+    .form-control:focus {
       outline: none;
-      transition: all 0.2s;
+      border-color: #4361ee;
     }
-    .editable:hover {
-      background-color: #f0f4ff;
+    select.form-control {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 5'%3e%3cpath fill='%23343a40' d='M2 0L0 2h4zm0 5L0 3h4z'/%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 0.75rem center;
+      background-size: 16px 12px;
     }
-    .editable:focus {
-      outline: 3px solid #4361ee;
-      background: white;
-      box-shadow: 0 0 0 2px rgba(67, 97, 238, 0.3);
-    }
-    .add-row-btn {
-      width: 100%;
-      padding: 18px;
-      background: linear-gradient(135deg, #4cc9f0 0%, #4361ee 100%);
-      color: white;
-      border: none;
-      border-radius: 16px;
-      font-size: 18px;
-      font-weight: 700;
-      margin-top: 20px;
-      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
-      transition: all 0.3s;
-    }
-    .add-row-btn:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 24px rgba(0,0,0,0.25);
-    }
-    .file-input {
-      display: none;
-    }
-    /* Модальное окно выбора фото */
     .modal {
       display: none;
       position: fixed;
@@ -187,543 +186,1296 @@
       top: 0;
       width: 100%;
       height: 100%;
-      background-color: rgba(0,0,0,0.8);
+      background-color: rgba(0,0,0,0.5);
     }
     .modal-content {
       background-color: white;
-      margin: 15% auto;
-      padding: 20px;
+      margin: 5% auto;
+      padding: 25px;
       border-radius: 16px;
       width: 90%;
-      max-width: 400px;
-      text-align: center;
+      max-width: 600px;
+      max-height: 90vh;
+      overflow-y: auto;
     }
-    .modal-title {
-      margin: 0 0 20px 0;
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid #e9ecef;
+    }
+    .modal-header h3 {
+      margin: 0;
       color: #4361ee;
     }
-    .modal-btn {
-      width: 100%;
-      padding: 15px;
-      margin: 8px 0;
+    .close-modal {
+      font-size: 24px;
+      cursor: pointer;
+      color: #6c757d;
+    }
+    .modal-footer {
+      margin-top: 20px;
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+    .table-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .table-btn {
+      padding: 6px 12px;
       border: none;
-      border-radius: 12px;
-      font-size: 16px;
-      font-weight: 600;
+      border-radius: 6px;
+      font-size: 12px;
       cursor: pointer;
     }
-    .modal-btn-camera {
-      background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
-      color: white;
+    .table-btn-edit { background: #4361ee; color: white; }
+    .table-btn-delete { background: #e63946; color: white; }
+    .table-btn-view { background: #4cc9f0; color: #212529; }
+    .search-filter {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
     }
-    .modal-btn-gallery {
-      background: linear-gradient(135deg, #4cc9f0 0%, #4361ee 100%);
-      color: white;
-    }
-    .modal-btn-remove {
-      background: linear-gradient(135deg, #e63946 0%, #d90429 100%);
-      color: white;
-    }
-    .modal-btn-cancel {
-      background: #6c757d;
-      color: white;
+    .search-filter input, .search-filter select {
+      flex: 1;
+      min-width: 150px;
     }
     @media (max-width: 768px) {
-      .excel-table th,
-      .excel-table td {
-        padding: 10px 6px;
-        font-size: 12px;
+      .app-container {
+        flex-direction: column;
       }
-      .btn {
-        padding: 12px 16px;
-        font-size: 12px;
+      .sidebar {
+        width: 100%;
+        height: auto;
+        padding: 10px 0;
       }
-      .excel-table td {
-        min-height: 95px;
+      .menu-item {
+        padding: 8px 15px;
+        font-size: 14px;
+      }
+      .stats-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="instructions">
-      <h3>✨ Как это работает:</h3>
-      <strong>✅ Автоматическое сохранение:</strong> Все изменения сохраняются каждые 30 секунд<br>
-      <strong>✅ Файлы на телефоне:</strong> Нажмите "Создать резервную копию" для сохранения в память<br>
-      <strong>✅ Всегда под рукой:</strong> Добавьте эту страницу в закладки или на главный экран<br>
-      <strong>✅ Безопасность:</strong> Данные только у вас, не передаются в интернет<br>
-      <strong>📸 Управление фото:</strong> Нажмите на фото → выберите действие в модальном окне
-    </div>
-
-    <div class="btn-group">
-      <button class="btn btn-success" onclick="addRow()">➕ Новый товар</button>
-      <button class="btn btn-primary" onclick="createBackup()">💾 Резервная копия</button>
-      <button class="btn btn-warning" onclick="restoreBackup()">📂 Восстановить</button>
-      <button class="btn btn-danger" onclick="showStats()">📊 Статистика</button>
-    </div>
-
-    <div style="overflow-x: auto;">
-      <table class="excel-table" id="dataTable">
-        <thead>
-          <tr>
-            <th>№</th>
-            <th>Фото</th>
-            <th>Название</th>
-            <th>Кол-во</th>
-            <th>Закуп ₽</th>
-            <th>Продажа ₽</th>
-            <th>Дата</th>
-            <th>Маржа ₽</th>
-          </tr>
-        </thead>
-        <tbody id="tableBody">
-          <!-- Данные будут загружены автоматически -->
-        </tbody>
-      </table>
-    </div>
-
-    <button class="add-row-btn" onclick="addRow()">➕ Добавить новый товар</button>
-    
-    <!-- Скрытые поля для файлов -->
-    <input type="file" id="restoreFileInput" accept=".json" class="file-input" onchange="handleRestore(event)">
-    <input type="file" id="photoFileInput" accept="image/*" class="file-input" onchange="handlePhotoUpload(event)">
-    
-    <!-- Модальное окно выбора фото -->
-    <div id="photoModal" class="modal">
-      <div class="modal-content">
-        <h3 class="modal-title">📸 Управление фото</h3>
-        <button class="modal-btn modal-btn-gallery" onclick="triggerFileInput()">📁 Выбрать из галереи</button>
-        <button class="modal-btn modal-btn-remove" onclick="removeCurrentPhoto()">🗑️ Удалить фото</button>
-        <button class="modal-btn modal-btn-cancel" onclick="closeModal()">❌ Отмена</button>
+  <div class="app-container">
+    <!-- Боковое меню -->
+    <div class="sidebar">
+      <div class="logo">
+        <h1>📦 Мой Склад</h1>
       </div>
+      
+      <div class="menu-section">
+        <h3>Показатели</h3>
+        <div class="menu-item active" data-page="dashboard">
+          <span>📊 Показатели</span>
+        </div>
+        <div class="menu-item" data-page="products">
+          <span>📦 Товары</span>
+        </div>
+        <div class="menu-item" data-page="counterparties">
+          <span>👥 Контрагенты</span>
+        </div>
+        <div class="menu-item" data-page="tasks">
+          <span>✅ Задачи</span>
+        </div>
+      </div>
+      
+      <div class="menu-section">
+        <h3>Продажи</h3>
+        <div class="menu-item" data-page="sales-orders">
+          <span>📋 Заказы покупателей</span>
+        </div>
+        <div class="menu-item" data-page="sales-invoices">
+          <span>🧾 Счета покупателям</span>
+        </div>
+        <div class="menu-item" data-page="shipments">
+          <span>🚚 Отгрузки</span>
+        </div>
+        <div class="menu-item" data-page="returns">
+          <span>↩️ Возвраты покупателей</span>
+        </div>
+      </div>
+      
+      <div class="menu-section">
+        <h3>Закупки</h3>
+        <div class="menu-item" data-page="purchase-orders">
+          <span>📋 Заказы поставщикам</span>
+        </div>
+        <div class="menu-item" data-page="purchase-invoices">
+          <span>🧾 Счета поставщиков</span>
+        </div>
+        <div class="menu-item" data-page="receipts">
+          <span>📥 Приемки</span>
+        </div>
+      </div>
+      
+      <div class="menu-section">
+        <h3>Склад</h3>
+        <div class="menu-item" data-page="movements">
+          <span>🔄 Перемещения</span>
+        </div>
+        <div class="menu-item" data-page="inventories">
+          <span>🔍 Инвентаризации</span>
+        </div>
+        <div class="menu-item" data-page="write-offs">
+          <span>🗑️ Списания</span>
+        </div>
+        <div class="menu-item" data-page="receipts-stock">
+          <span>➕ Оприходования</span>
+        </div>
+      </div>
+      
+      <div class="menu-section">
+        <h3>Платежи</h3>
+        <div class="menu-item" data-page="payments">
+          <span>💰 Платежи</span>
+        </div>
+      </div>
+      
+      <div class="menu-section">
+        <h3>Отчеты</h3>
+        <div class="menu-item" data-page="sales-reports">
+          <span>📈 Отчет по продажам</span>
+        </div>
+        <div class="menu-item" data-page="stock-reports">
+          <span>📊 Отчет по остаткам</span>
+        </div>
+        <div class="menu-item" data-page="margin-reports">
+          <span>💹 Отчет по марже</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Основной контент -->
+    <div class="main-content">
+      
+      <!-- Страница: Показатели -->
+      <div class="page active" id="dashboard">
+        <div class="page-header">
+          <h2>📊 Показатели</h2>
+        </div>
+        
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3>Общая стоимость товаров</h3>
+            <div class="value" id="totalStockValue">0 ₽</div>
+          </div>
+          <div class="stat-card">
+            <h3>Сумма продаж (30 дн)</h3>
+            <div class="value" id="totalSales">0 ₽</div>
+          </div>
+          <div class="stat-card">
+            <h3>Сумма закупок (30 дн)</h3>
+            <div class="value" id="totalPurchases">0 ₽</div>
+          </div>
+          <div class="stat-card">
+            <h3>Товаров на складе</h3>
+            <div class="value" id="totalProducts">0</div>
+          </div>
+        </div>
+        
+        <div class="btn-group">
+          <button class="btn btn-success" onclick="showModal('addProductModal')">➕ Новый товар</button>
+          <button class="btn btn-primary" onclick="showModal('addSaleModal')">💰 Новая продажа</button>
+          <button class="btn btn-warning" onclick="showModal('addPurchaseModal')">📥 Новая закупка</button>
+          <button class="btn btn-outline" onclick="createBackup()">💾 Резервная копия</button>
+        </div>
+        
+        <div class="card">
+          <h3>Последние операции</h3>
+          <div id="recentOperations">
+            <p>Нет операций</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Страница: Товары -->
+      <div class="page" id="products">
+        <div class="page-header">
+          <h2>📦 Товары</h2>
+        </div>
+        
+        <div class="search-filter">
+          <input type="text" id="productSearch" placeholder="Поиск по названию..." oninput="filterProducts()">
+          <select id="categoryFilter" onchange="filterProducts()">
+            <option value="">Все категории</option>
+            <option value="Без категории">Без категории</option>
+            <option value="Продукты">Продукты</option>
+            <option value="Бытовая техника">Бытовая техника</option>
+            <option value="Одежда">Одежда</option>
+            <option value="Электроника">Электроника</option>
+          </select>
+        </div>
+        
+        <div class="btn-group">
+          <button class="btn btn-success" onclick="showModal('addProductModal')">➕ Добавить товар</button>
+          <button class="btn btn-primary" onclick="exportProductsToCSV()">📤 Экспорт в CSV</button>
+        </div>
+        
+        <div style="overflow-x: auto;">
+          <table id="productsTable">
+            <thead>
+              <tr>
+                <th>Фото</th>
+                <th>Название</th>
+                <th>Категория</th>
+                <th>Кол-во</th>
+                <th>Закуп ₽</th>
+                <th>Продажа ₽</th>
+                <th>Маржа ₽</th>
+                <th>Действия</th>
+              </tr>
+            </thead>
+            <tbody id="productsTableBody">
+              <!-- Данные будут загружены автоматически -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+      
+      <!-- Страница: Контрагенты -->
+      <div class="page" id="counterparties">
+        <div class="page-header">
+          <h2>👥 Контрагенты</h2>
+        </div>
+        
+        <div class="btn-group">
+          <button class="btn btn-success" onclick="showModal('addCounterpartyModal')">➕ Новый контрагент</button>
+        </div>
+        
+        <div style="overflow-x: auto;">
+          <table id="counterpartiesTable">
+            <thead>
+              <tr>
+                <th>Тип</th>
+                <th>Название</th>
+                <th>Телефон</th>
+                <th>Email</th>
+                <th>Адрес</th>
+                <th>Действия</th>
+              </tr>
+            </thead>
+            <tbody id="counterpartiesTableBody">
+              <!-- Данные будут загружены автоматически -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+      
+      <!-- Страница: Продажи - Заказы покупателей -->
+      <div class="page" id="sales-orders">
+        <div class="page-header">
+          <h2>📋 Заказы покупателей</h2>
+        </div>
+        
+        <div class="btn-group">
+          <button class="btn btn-success" onclick="showModal('addSaleModal')">➕ Новый заказ</button>
+        </div>
+        
+        <div style="overflow-x: auto;">
+          <table id="salesOrdersTable">
+            <thead>
+              <tr>
+                <th>№</th>
+                <th>Покупатель</th>
+                <th>Сумма ₽</th>
+                <th>Дата</th>
+                <th>Статус</th>
+                <th>Действия</th>
+              </tr>
+            </thead>
+            <tbody id="salesOrdersTableBody">
+              <!-- Данные будут загружены автоматически -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+      
+      <!-- Страница: Отчеты по продажам -->
+      <div class="page" id="sales-reports">
+        <div class="page-header">
+          <h2>📈 Отчет по продажам</h2>
+        </div>
+        
+        <div class="search-filter">
+          <select id="salesPeriod">
+            <option value="7">Последние 7 дней</option>
+            <option value="30" selected>Последние 30 дней</option>
+            <option value="90">Последние 90 дней</option>
+          </select>
+          <button class="btn btn-primary" onclick="generateSalesReport()">📊 Сгенерировать отчет</button>
+        </div>
+        
+        <div class="card">
+          <h3>Итоги продаж</h3>
+          <div id="salesReportResults">
+            <p>Выберите период и нажмите "Сгенерировать отчет"</p>
+          </div>
+        </div>
+        
+        <div class="card">
+          <h3>ТОП-5 самых продаваемых товаров</h3>
+          <div id="topProductsReport">
+            <p>Данные будут отображены после генерации отчета</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Остальные страницы можно добавить по аналогии -->
+      
+    </div>
+  </div>
+  
+  <!-- Модальные окна -->
+  
+  <!-- Модальное окно: Добавить товар -->
+  <div class="modal" id="addProductModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>➕ Добавить товар</h3>
+        <span class="close-modal" onclick="closeModal('addProductModal')">&times;</span>
+      </div>
+      <form id="addProductForm">
+        <div class="form-group">
+          <label>Название товара</label>
+          <input type="text" class="form-control" id="productName" required>
+        </div>
+        <div class="form-group">
+          <label>Категория</label>
+          <select class="form-control" id="productCategory">
+            <option value="Без категории">Без категории</option>
+            <option value="Продукты">Продукты</option>
+            <option value="Бытовая техника">Бытовая техника</option>
+            <option value="Одежда">Одежда</option>
+            <option value="Электроника">Электроника</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Количество</label>
+          <input type="number" class="form-control" id="productQuantity" value="1" min="0" required>
+        </div>
+        <div class="form-group">
+          <label>Закупочная цена (₽)</label>
+          <input type="number" class="form-control" id="productPurchasePrice" value="0" min="0" step="0.01" required>
+        </div>
+        <div class="form-group">
+          <label>Розничная цена (₽)</label>
+          <input type="number" class="form-control" id="productSalePrice" value="0" min="0" step="0.01" required>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-danger" onclick="closeModal('addProductModal')">Отмена</button>
+          <button type="submit" class="btn btn-success">Добавить товар</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  
+  <!-- Модальное окно: Добавить контрагента -->
+  <div class="modal" id="addCounterpartyModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>➕ Новый контрагент</h3>
+        <span class="close-modal" onclick="closeModal('addCounterpartyModal')">&times;</span>
+      </div>
+      <form id="addCounterpartyForm">
+        <div class="form-group">
+          <label>Тип контрагента</label>
+          <select class="form-control" id="counterpartyType" required>
+            <option value="покупатель">Покупатель</option>
+            <option value="поставщик">Поставщик</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Название/ФИО</label>
+          <input type="text" class="form-control" id="counterpartyName" required>
+        </div>
+        <div class="form-group">
+          <label>Телефон</label>
+          <input type="tel" class="form-control" id="counterpartyPhone">
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" class="form-control" id="counterpartyEmail">
+        </div>
+        <div class="form-group">
+          <label>Адрес</label>
+          <input type="text" class="form-control" id="counterpartyAddress">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-danger" onclick="closeModal('addCounterpartyModal')">Отмена</button>
+          <button type="submit" class="btn btn-success">Добавить контрагента</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  
+  <!-- Модальное окно: Новая продажа -->
+  <div class="modal" id="addSaleModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>💰 Новая продажа</h3>
+        <span class="close-modal" onclick="closeModal('addSaleModal')">&times;</span>
+      </div>
+      <form id="addSaleForm">
+        <div class="form-group">
+          <label>Покупатель</label>
+          <select class="form-control" id="saleCustomer" required>
+            <option value="">Выберите покупателя</option>
+            <!-- Контрагенты будут подгружаться динамически -->
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Товары</label>
+          <div id="saleItems">
+            <!-- Товары будут добавляться динамически -->
+          </div>
+          <button type="button" class="btn btn-outline" onclick="addSaleItem()">➕ Добавить товар</button>
+        </div>
+        <div class="form-group">
+          <label>Итого: <span id="saleTotal">0 ₽</span></label>
+        </div>
+        <div class="form-group">
+          <label>Способ оплаты</label>
+          <select class="form-control" id="salePaymentMethod" required>
+            <option value="наличные">Наличные</option>
+            <option value="перевод">Банковский перевод</option>
+            <option value="карта">Карта</option>
+          </select>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-danger" onclick="closeModal('addSaleModal')">Отмена</button>
+          <button type="submit" class="btn btn-success">Оформить продажу</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  
+  <!-- Модальное окно: Новая закупка -->
+  <div class="modal" id="addPurchaseModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>📥 Новая закупка</h3>
+        <span class="close-modal" onclick="closeModal('addPurchaseModal')">&times;</span>
+      </div>
+      <form id="addPurchaseForm">
+        <div class="form-group">
+          <label>Поставщик</label>
+          <select class="form-control" id="purchaseSupplier" required>
+            <option value="">Выберите поставщика</option>
+            <!-- Контрагенты будут подгружаться динамически -->
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Товары</label>
+          <div id="purchaseItems">
+            <!-- Товары будут добавляться динамически -->
+          </div>
+          <button type="button" class="btn btn-outline" onclick="addPurchaseItem()">➕ Добавить товар</button>
+        </div>
+        <div class="form-group">
+          <label>Итого: <span id="purchaseTotal">0 ₽</span></label>
+        </div>
+        <div class="form-group">
+          <label>Способ оплаты</label>
+          <select class="form-control" id="purchasePaymentMethod" required>
+            <option value="наличные">Наличные</option>
+            <option value="перевод">Банковский перевод</option>
+            <option value="карта">Карта</option>
+          </select>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-danger" onclick="closeModal('addPurchaseModal')">Отмена</button>
+          <button type="submit" class="btn btn-success">Оформить закупку</button>
+        </div>
+      </form>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = 'smart_product_manager_v1';
+    // Константы
+    const STORAGE_KEY = 'my_warehouse_v1';
     const AUTO_SAVE_INTERVAL = 30000; // 30 секунд
+    
+    // Глобальные переменные
     let nextId = 1;
-    let currentPhotoCell = null;
-    let isSaving = false;
-    let lastSaveTime = null;
+    let currentData = {
+      products: [],
+      counterparties: [],
+      sales: [],
+      purchases: [],
+      movements: [],
+      inventories: [],
+      writeOffs: [],
+      payments: [],
+      tasks: []
+    };
     let autoSaveTimer = null;
 
-    // Форматирование чисел с пробелами
+    // Форматирование чисел
     function formatNumber(num) {
-      if (num === '' || num === null || isNaN(num)) return '';
+      if (num === '' || num === null || isNaN(num)) return '0';
       return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
     }
 
-    // Парсинг числа из строки с пробелами
     function parseNumber(str) {
       if (!str) return 0;
       return parseFloat(str.toString().replace(/\s/g, '')) || 0;
     }
 
-    // Создание новой строки
-    function createRow(data = null) {
-      const row = document.createElement('tr');
-      const id = data?.id || nextId++;
+    // Навигация по меню
+    document.querySelectorAll('.menu-item').forEach(item => {
+      item.addEventListener('click', function() {
+        const pageId = this.getAttribute('data-page');
+        
+        // Убираем активный класс у всех
+        document.querySelectorAll('.menu-item').forEach(i => i.classList.remove('active'));
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        
+        // Добавляем активный класс текущему
+        this.classList.add('active');
+        document.getElementById(pageId).classList.add('active');
+        
+        // Обновляем данные при переходе на страницу
+        updatePageData(pageId);
+      });
+    });
+
+    // Обновление данных на странице
+    function updatePageData(pageId) {
+      switch(pageId) {
+        case 'dashboard':
+          updateDashboard();
+          break;
+        case 'products':
+          renderProductsTable();
+          break;
+        case 'counterparties':
+          renderCounterpartiesTable();
+          break;
+        case 'sales-orders':
+          renderSalesOrdersTable();
+          break;
+      }
+    }
+
+    // Обновление дашборда
+    function updateDashboard() {
+      const totalStockValue = currentData.products.reduce((sum, product) => 
+        sum + (parseNumber(product.salePrice) * parseInt(product.quantity || 0)), 0);
       
-      const photoUrl = data?.photo || 'https://placehold.co/110x110/e0e0e0/666666?text=Фото';
-      const name = data?.name || 'Новый товар';
-      const quantity = data?.quantity || 1;
-      const purchase = data?.purchase || 0;
-      const sale = data?.sale || 0;
-      const date = data?.date || new Date().toLocaleDateString('ru-RU');
-      const margin = data?.margin !== undefined ? data.margin : (sale - purchase);
+      const totalProducts = currentData.products.length;
       
-      row.setAttribute('data-id', id);
-      row.innerHTML = `
-        <td class="number-cell editable" contenteditable="true">${data?.number || id}</td>
-        <td class="photo-cell">
-          <img src="${photoUrl}" alt="Товар ${id}" 
-               onerror="this.src='https://placehold.co/110x110/e0e0e0/666666?text=Ошибка'">
-          <div class="photo-upload-overlay">
-            <span class="upload-icon">📷</span>
+      // Продажи за последние 30 дней
+      const thirtyDaysAgo = new Date();
+      thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+      
+      const recentSales = currentData.sales.filter(sale => 
+        new Date(sale.date) >= thirtyDaysAgo);
+      const totalSales = recentSales.reduce((sum, sale) => sum + parseNumber(sale.total), 0);
+      
+      const recentPurchases = currentData.purchases.filter(purchase => 
+        new Date(purchase.date) >= thirtyDaysAgo);
+      const totalPurchases = recentPurchases.reduce((sum, purchase) => sum + parseNumber(purchase.total), 0);
+      
+      document.getElementById('totalStockValue').textContent = formatNumber(totalStockValue) + ' ₽';
+      document.getElementById('totalProducts').textContent = totalProducts;
+      document.getElementById('totalSales').textContent = formatNumber(totalSales) + ' ₽';
+      document.getElementById('totalPurchases').textContent = formatNumber(totalPurchases) + ' ₽';
+      
+      // Последние операции
+      const recentOperations = [
+        ...currentData.sales.map(s => ({...s, type: 'sale'})),
+        ...currentData.purchases.map(p => ({...p, type: 'purchase'}))
+      ].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 5);
+      
+      const operationsHtml = recentOperations.map(op => {
+        const typeText = op.type === 'sale' ? 'Продажа' : 'Закупка';
+        const customerName = op.type === 'sale' ? 
+          (currentData.counterparties.find(c => c.id == op.customerId)?.name || 'Неизвестно') :
+          (currentData.counterparties.find(c => c.id == op.supplierId)?.name || 'Неизвестно');
+        return `<div><strong>${typeText}</strong>: ${customerName} - ${formatNumber(op.total)} ₽ (${op.date})</div>`;
+      }).join('');
+      
+      document.getElementById('recentOperations').innerHTML = operationsHtml || '<p>Нет операций</p>';
+    }
+
+    // Рендер таблицы товаров
+    function renderProductsTable() {
+      const search = document.getElementById('productSearch').value.toLowerCase();
+      const category = document.getElementById('categoryFilter').value;
+      
+      const filteredProducts = currentData.products.filter(product => {
+        const matchesSearch = product.name.toLowerCase().includes(search);
+        const matchesCategory = !category || product.category === category;
+        return matchesSearch && matchesCategory;
+      });
+      
+      const tbody = document.getElementById('productsTableBody');
+      tbody.innerHTML = '';
+      
+      filteredProducts.forEach(product => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td><img src="${product.photo || 'https://placehold.co/50x50/e0e0e0/666666?text=Фото'}" 
+                   style="width: 50px; height: 50px; object-fit: cover; border-radius: 6px;"></td>
+          <td>${product.name}</td>
+          <td>${product.category || 'Без категории'}</td>
+          <td>${product.quantity || 0}</td>
+          <td>${formatNumber(product.purchasePrice || 0)}</td>
+          <td>${formatNumber(product.salePrice || 0)}</td>
+          <td>${formatNumber((product.salePrice || 0) - (product.purchasePrice || 0))}</td>
+          <td class="table-actions">
+            <button class="table-btn table-btn-edit" onclick="editProduct(${product.id})">✏️</button>
+            <button class="table-btn table-btn-delete" onclick="deleteProduct(${product.id})">🗑️</button>
+          </td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+
+    // Фильтрация товаров
+    function filterProducts() {
+      renderProductsTable();
+    }
+
+    // Рендер таблицы контрагентов
+    function renderCounterpartiesTable() {
+      const tbody = document.getElementById('counterpartiesTableBody');
+      tbody.innerHTML = '';
+      
+      currentData.counterparties.forEach(counterparty => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${counterparty.type === 'покупатель' ? 'Покупатель' : 'Поставщик'}</td>
+          <td>${counterparty.name}</td>
+          <td>${counterparty.phone || '-'}</td>
+          <td>${counterparty.email || '-'}</td>
+          <td>${counterparty.address || '-'}</td>
+          <td class="table-actions">
+            <button class="table-btn table-btn-edit" onclick="editCounterparty(${counterparty.id})">✏️</button>
+            <button class="table-btn table-btn-delete" onclick="deleteCounterparty(${counterparty.id})">🗑️</button>
+          </td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+
+    // Рендер таблицы заказов продаж
+    function renderSalesOrdersTable() {
+      const tbody = document.getElementById('salesOrdersTableBody');
+      tbody.innerHTML = '';
+      
+      currentData.sales.forEach(sale => {
+        const customer = currentData.counterparties.find(c => c.id == sale.customerId);
+        const status = sale.status === 'оплачен' ? '✅ Оплачен' : '⏳ В обработке';
+        
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${sale.id}</td>
+          <td>${customer ? customer.name : 'Неизвестно'}</td>
+          <td>${formatNumber(sale.total)}</td>
+          <td>${sale.date}</td>
+          <td>${status}</td>
+          <td class="table-actions">
+            <button class="table-btn table-btn-view" onclick="viewSale(${sale.id})">👁️</button>
+            <button class="table-btn table-btn-delete" onclick="deleteSale(${sale.id})">🗑️</button>
+          </td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+
+    // Модальные окна
+    function showModal(modalId) {
+      document.getElementById(modalId).style.display = 'block';
+      // Заполняем выпадающие списки при открытии модалки
+      if (modalId === 'addSaleModal' || modalId === 'addPurchaseModal') {
+        populateCounterpartySelects();
+      }
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).style.display = 'none';
+    }
+
+    // Заполнение выпадающих списков контрагентами
+    function populateCounterpartySelects() {
+      const customers = currentData.counterparties.filter(c => c.type === 'покупатель');
+      const suppliers = currentData.counterparties.filter(c => c.type === 'поставщик');
+      
+      const saleCustomerSelect = document.getElementById('saleCustomer');
+      const purchaseSupplierSelect = document.getElementById('purchaseSupplier');
+      
+      // Очищаем и заполняем покупателей
+      saleCustomerSelect.innerHTML = '<option value="">Выберите покупателя</option>';
+      customers.forEach(customer => {
+        const option = document.createElement('option');
+        option.value = customer.id;
+        option.textContent = customer.name;
+        saleCustomerSelect.appendChild(option);
+      });
+      
+      // Очищаем и заполняем поставщиков
+      purchaseSupplierSelect.innerHTML = '<option value="">Выберите поставщика</option>';
+      suppliers.forEach(supplier => {
+        const option = document.createElement('option');
+        option.value = supplier.id;
+        option.textContent = supplier.name;
+        purchaseSupplierSelect.appendChild(option);
+      });
+    }
+
+    // Добавление товара в продажу
+    function addSaleItem() {
+      const container = document.getElementById('saleItems');
+      const itemId = Date.now();
+      const itemHtml = `
+        <div class="form-group" id="saleItem_${itemId}">
+          <div style="display: flex; gap: 10px; align-items: end;">
+            <div style="flex: 2;">
+              <label>Товар</label>
+              <select class="form-control sale-product-select" onchange="updateSaleTotal()">
+                <option value="">Выберите товар</option>
+                ${currentData.products.map(p => 
+                  `<option value="${p.id}" data-price="${p.salePrice || 0}">${p.name}</option>`
+                ).join('')}
+              </select>
+            </div>
+            <div style="flex: 1;">
+              <label>Кол-во</label>
+              <input type="number" class="form-control sale-quantity" value="1" min="1" 
+                     oninput="updateSaleTotal()" style="width: 100%;">
+            </div>
+            <div style="flex: 1;">
+              <label>Цена</label>
+              <input type="number" class="form-control sale-price" value="0" min="0" step="0.01" 
+                     oninput="updateSaleTotal()" style="width: 100%;">
+            </div>
+            <button type="button" class="btn btn-danger" style="height: 40px; padding: 8px;" 
+                    onclick="removeSaleItem(${itemId})">🗑️</button>
           </div>
-        </td>
-        <td class="editable" contenteditable="true">${name}</td>
-        <td class="quantity-cell editable" contenteditable="true">${quantity}</td>
-        <td class="price-cell editable" contenteditable="true">${formatNumber(purchase)}</td>
-        <td class="price-cell editable" contenteditable="true">${formatNumber(sale)}</td>
-        <td class="date-cell editable" contenteditable="true">${date}</td>
-        <td class="margin-cell editable" contenteditable="true">${formatNumber(margin)}</td>
+        </div>
+      `;
+      container.insertAdjacentHTML('beforeend', itemHtml);
+    }
+
+    // Удаление товара из продажи
+    function removeSaleItem(itemId) {
+      document.getElementById(`saleItem_${itemId}`).remove();
+      updateSaleTotal();
+    }
+
+    // Обновление итоговой суммы продажи
+    function updateSaleTotal() {
+      let total = 0;
+      document.querySelectorAll('.sale-product-select').forEach((select, index) => {
+        const productId = select.value;
+        const quantity = document.querySelectorAll('.sale-quantity')[index].value;
+        const price = document.querySelectorAll('.sale-price')[index].value;
+        
+        if (productId && quantity && price) {
+          total += parseFloat(quantity) * parseFloat(price);
+        }
+      });
+      document.getElementById('saleTotal').textContent = formatNumber(total) + ' ₽';
+    }
+
+    // Добавление товара в закупку
+    function addPurchaseItem() {
+      const container = document.getElementById('purchaseItems');
+      const itemId = Date.now();
+      const itemHtml = `
+        <div class="form-group" id="purchaseItem_${itemId}">
+          <div style="display: flex; gap: 10px; align-items: end;">
+            <div style="flex: 2;">
+              <label>Товар</label>
+              <select class="form-control purchase-product-select" onchange="updatePurchaseTotal()">
+                <option value="">Выберите товар</option>
+                ${currentData.products.map(p => 
+                  `<option value="${p.id}" data-price="${p.purchasePrice || 0}">${p.name}</option>`
+                ).join('')}
+              </select>
+            </div>
+            <div style="flex: 1;">
+              <label>Кол-во</label>
+              <input type="number" class="form-control purchase-quantity" value="1" min="1" 
+                     oninput="updatePurchaseTotal()" style="width: 100%;">
+            </div>
+            <div style="flex: 1;">
+              <label>Цена</label>
+              <input type="number" class="form-control purchase-price" value="0" min="0" step="0.01" 
+                     oninput="updatePurchaseTotal()" style="width: 100%;">
+            </div>
+            <button type="button" class="btn btn-danger" style="height: 40px; padding: 8px;" 
+                    onclick="removePurchaseItem(${itemId})">🗑️</button>
+          </div>
+        </div>
+      `;
+      container.insertAdjacentHTML('beforeend', itemHtml);
+    }
+
+    // Удаление товара из закупки
+    function removePurchaseItem(itemId) {
+      document.getElementById(`purchaseItem_${itemId}`).remove();
+      updatePurchaseTotal();
+    }
+
+    // Обновление итоговой суммы закупки
+    function updatePurchaseTotal() {
+      let total = 0;
+      document.querySelectorAll('.purchase-product-select').forEach((select, index) => {
+        const productId = select.value;
+        const quantity = document.querySelectorAll('.purchase-quantity')[index].value;
+        const price = document.querySelectorAll('.purchase-price')[index].value;
+        
+        if (productId && quantity && price) {
+          total += parseFloat(quantity) * parseFloat(price);
+        }
+      });
+      document.getElementById('purchaseTotal').textContent = formatNumber(total) + ' ₽';
+    }
+
+    // Генерация отчета по продажам
+    function generateSalesReport() {
+      const period = parseInt(document.getElementById('salesPeriod').value);
+      const periodDate = new Date();
+      periodDate.setDate(periodDate.getDate() - period);
+      
+      const filteredSales = currentData.sales.filter(sale => 
+        new Date(sale.date) >= periodDate);
+      
+      const totalSales = filteredSales.reduce((sum, sale) => sum + parseNumber(sale.total), 0);
+      const totalOrders = filteredSales.length;
+      
+      // Статистика по товарам
+      const productStats = {};
+      filteredSales.forEach(sale => {
+        sale.items.forEach(item => {
+          if (!productStats[item.productId]) {
+            const product = currentData.products.find(p => p.id == item.productId);
+            productStats[item.productId] = {
+              name: product ? product.name : 'Неизвестно',
+              totalQuantity: 0,
+              totalRevenue: 0
+            };
+          }
+          productStats[item.productId].totalQuantity += parseInt(item.quantity);
+          productStats[item.productId].totalRevenue += parseNumber(item.price) * parseInt(item.quantity);
+        });
+      });
+      
+      // Сортировка по количеству продаж
+      const topProducts = Object.values(productStats)
+        .sort((a, b) => b.totalQuantity - a.totalQuantity)
+        .slice(0, 5);
+      
+      // Отображение результатов
+      document.getElementById('salesReportResults').innerHTML = `
+        <p><strong>Период:</strong> Последние ${period} дней</p>
+        <p><strong>Общая сумма продаж:</strong> ${formatNumber(totalSales)} ₽</p>
+        <p><strong>Количество заказов:</strong> ${totalOrders}</p>
       `;
       
-      // Добавляем обработчик клика на фото
-      const photoCell = row.querySelector('.photo-cell');
-      photoCell.addEventListener('click', function(e) {
-        if (e.target.tagName === 'IMG' || e.target.classList.contains('photo-upload-overlay') || e.target.classList.contains('upload-icon')) {
-          currentPhotoCell = this;
-          openPhotoModal();
-        }
-      });
-      
-      // Добавляем обработчики для автоматического расчета
-      const purchaseCell = row.querySelector('td:nth-child(5)');
-      const saleCell = row.querySelector('td:nth-child(6)');
-      const marginCell = row.querySelector('td:nth-child(8)');
-      
-      [purchaseCell, saleCell].forEach(cell => {
-        cell.addEventListener('blur', () => {
-          const p = parseNumber(purchaseCell.textContent);
-          const s = parseNumber(saleCell.textContent);
-          const m = s - p;
-          marginCell.textContent = formatNumber(m);
-          triggerSave();
-        });
-      });
-      
-      // Обработчик для всех редактируемых ячеек
-      row.querySelectorAll('.editable').forEach(cell => {
-        cell.addEventListener('blur', triggerSave);
-        cell.addEventListener('input', triggerSave);
-        cell.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter') {
-            e.preventDefault();
-            triggerSave();
-            // Переместить фокус к следующей ячейке
-            const cells = Array.from(row.querySelectorAll('.editable'));
-            const currentIndex = cells.indexOf(cell);
-            if (currentIndex < cells.length - 1) {
-              cells[currentIndex + 1].focus();
-            }
-          }
-        });
-      });
-      
-      return row;
-    }
-
-    // Удаление текущего фото
-    function removeCurrentPhoto() {
-      if (!currentPhotoCell) return;
-      
-      const img = currentPhotoCell.querySelector('img');
-      if (img) {
-        img.src = 'https://placehold.co/110x110/e0e0e0/666666?text=Фото';
-        triggerSave();
+      if (topProducts.length > 0) {
+        const topProductsHtml = topProducts.map((product, index) => `
+          <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #e9ecef;">
+            <span>${index + 1}. ${product.name}</span>
+            <span>${product.totalQuantity} шт (${formatNumber(product.totalRevenue)} ₽)</span>
+          </div>
+        `).join('');
+        document.getElementById('topProductsReport').innerHTML = topProductsHtml;
+      } else {
+        document.getElementById('topProductsReport').innerHTML = '<p>Нет данных для отображения</p>';
       }
-      closeModal();
-      currentPhotoCell = null;
     }
 
-    // Открытие модального окна выбора
-    function openPhotoModal() {
-      document.getElementById('photoModal').style.display = 'block';
-    }
-
-    function closeModal() {
-      document.getElementById('photoModal').style.display = 'none';
-    }
-
-    // Запуск выбора файла
-    function triggerFileInput() {
-      document.getElementById('photoModal').style.display = 'none';
-      setTimeout(() => {
-        document.getElementById('photoFileInput').click();
-      }, 100);
-    }
-
-    // Обработка загрузки фото
-    function handlePhotoUpload(event) {
-      const file = event.target.files[0];
-      if (!file) {
-        currentPhotoCell = null;
-        return;
-      }
-      
-      if (!currentPhotoCell) {
-        return;
-      }
-      
-      // Проверяем тип файла
-      if (!file.type.match('image.*')) {
-        currentPhotoCell = null;
-        return;
-      }
-      
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        try {
-          const img = currentPhotoCell.querySelector('img');
-          if (img) {
-            img.src = e.target.result;
-            triggerSave();
-          }
-        } catch (error) {
-          console.error('Ошибка загрузки фото:', error);
-        } finally {
-          currentPhotoCell = null;
-        }
-      };
-      reader.onerror = function() {
-        currentPhotoCell = null;
-      };
-      reader.readAsDataURL(file);
-      event.target.value = '';
-    }
-
-    // Триггер сохранения
-    function triggerSave() {
-      clearTimeout(window.saveTimeout);
-      window.saveTimeout = setTimeout(saveData, 1000);
-    }
-
-    // Сохранение данных
-    function saveData() {
-      if (isSaving) return;
-      isSaving = true;
-      
+    // Экспорт товаров в CSV
+    function exportProductsToCSV() {
       try {
-        const rows = [];
-        const tableRows = document.querySelectorAll('#tableBody tr');
+        let csv = 'ID;Название;Категория;Количество;Закупочная цена;Розничная цена;Маржа\n';
         
-        tableRows.forEach(row => {
-          const cells = row.querySelectorAll('td');
-          const img = cells[1].querySelector('img');
-          const rowData = {
-            id: row.getAttribute('data-id'),
-            number: cells[0].textContent.trim(),
-            photo: img ? img.src : 'https://placehold.co/110x110/e0e0e0/666666?text=Фото',
-            name: cells[2].textContent.trim(),
-            quantity: cells[3].textContent.trim(),
-            purchase: parseNumber(cells[4].textContent),
-            sale: parseNumber(cells[5].textContent),
-            date: cells[6].textContent.trim(),
-            margin: parseNumber(cells[7].textContent)
-          };
-          rows.push(rowData);
+        currentData.products.forEach(product => {
+          const margin = (product.salePrice || 0) - (product.purchasePrice || 0);
+          csv += `"${product.id}";"${product.name}";"${product.category || 'Без категории'}";"${product.quantity || 0}";"${product.purchasePrice || 0}";"${product.salePrice || 0}";"${margin}"\n`;
         });
         
-        const data = {
-          version: '1.0',
-          savedAt: new Date().toISOString(),
-          rows: rows
-        };
-        
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-        lastSaveTime = new Date();
-      } catch (error) {
-        console.error('Ошибка сохранения:', error);
-      }
-      
-      setTimeout(() => {
-        isSaving = false;
-      }, 100);
-    }
-
-    // Создание резервной копии на диск
-    function createBackup() {
-      try {
-        const rows = [];
-        const tableRows = document.querySelectorAll('#tableBody tr');
-        
-        tableRows.forEach(row => {
-          const cells = row.querySelectorAll('td');
-          const img = cells[1].querySelector('img');
-          const rowData = {
-            id: row.getAttribute('data-id'),
-            number: cells[0].textContent.trim(),
-            photo: img ? img.src : 'https://placehold.co/110x110/e0e0e0/666666?text=Фото',
-            name: cells[2].textContent.trim(),
-            quantity: cells[3].textContent.trim(),
-            purchase: parseNumber(cells[4].textContent),
-            sale: parseNumber(cells[5].textContent),
-            date: cells[6].textContent.trim(),
-            margin: parseNumber(cells[7].textContent)
-          };
-          rows.push(rowData);
-        });
-        
-        const backupData = {
-          version: '1.0',
-          backupAt: new Date().toISOString(),
-          rows: rows,
-          totalItems: rows.length,
-          totalValue: rows.reduce((sum, item) => sum + (parseNumber(item.sale) * parseInt(item.quantity) || 0), 0)
-        };
-        
-        const jsonString = JSON.stringify(backupData, null, 2);
-        const blob = new Blob([jsonString], { type: 'application/json;charset=utf-8;' });
-        
-        const link = document.createElement('a');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
         const url = URL.createObjectURL(blob);
-        const filename = `товары_резервная_копия_${new Date().toISOString().slice(0,10)}.json`;
+        const link = document.createElement('a');
         link.setAttribute('href', url);
-        link.setAttribute('download', filename);
+        link.setAttribute('download', `товары_склад_${new Date().toISOString().slice(0,10)}.csv`);
         link.style.visibility = 'hidden';
-        
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
         URL.revokeObjectURL(url);
       } catch (error) {
-        console.error('Ошибка создания резервной копии:', error);
+        console.error('Ошибка экспорта:', error);
+        alert('Ошибка при экспорте в CSV');
       }
     }
 
-    // Восстановление из файла
-    function restoreBackup() {
-      document.getElementById('restoreFileInput').click();
-    }
-
-    function handleRestore(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        try {
-          const content = e.target.result;
-          const data = JSON.parse(content);
-          
-          if (data && data.rows) {
-            if (!confirm(`Восстановить ${data.rows.length} товаров из резервной копии?\nЭто заменит текущие данные!`)) {
-              return;
-            }
-            
-            // Очищаем текущую таблицу
-            const tableBody = document.getElementById('tableBody');
-            tableBody.innerHTML = '';
-            nextId = 1;
-            
-            // Загружаем данные
-            data.rows.forEach(rowData => {
-              const row = createRow(rowData);
-              tableBody.appendChild(row);
-              if (parseInt(rowData.id) >= nextId) {
-                nextId = parseInt(rowData.id) + 1;
-              }
-            });
-            
-            saveData();
-          }
-        } catch (error) {
-          console.error('Ошибка восстановления:', error);
-        }
-      };
-      reader.onerror = function() {
-      };
-      reader.readAsText(file, 'utf-8');
-      event.target.value = '';
-    }
-
-    // Показ статистики
-    function showStats() {
+    // Создание резервной копии
+    function createBackup() {
       try {
-        const rows = document.querySelectorAll('#tableBody tr');
-        const totalItems = rows.length;
+        const backupData = {
+          version: '1.0',
+          backupAt: new Date().toISOString(),
+          data: currentData
+        };
         
-        let totalQuantity = 0;
-        let totalPurchase = 0;
-        let totalSale = 0;
-        let totalMargin = 0;
-        
-        rows.forEach(row => {
-          const cells = row.querySelectorAll('td');
-          const quantity = parseInt(cells[3].textContent) || 0;
-          const purchase = parseNumber(cells[4].textContent);
-          const sale = parseNumber(cells[5].textContent);
-          const margin = parseNumber(cells[7].textContent);
-          
-          totalQuantity += quantity;
-          totalPurchase += purchase * quantity;
-          totalSale += sale * quantity;
-          totalMargin += margin * quantity;
-        });
-        
-        const statsMessage = `
-Статистика:
-• Товаров: ${totalItems}
-• Общее кол-во: ${totalQuantity}
-• Общий закуп: ${formatNumber(totalPurchase)} ₽
-• Общая продажа: ${formatNumber(totalSale)} ₽
-• Общая маржа: ${formatNumber(totalMargin)} ₽
-• Рентабельность: ${totalPurchase > 0 ? ((totalMargin / totalPurchase) * 100).toFixed(1) : '0'}%
-        `;
-        
-        alert(statsMessage);
+        const jsonString = JSON.stringify(backupData, null, 2);
+        const blob = new Blob([jsonString], { type: 'application/json;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const filename = `мой_склад_резервная_копия_${new Date().toISOString().slice(0,10)}.json`;
+        const link = document.createElement('a');
+        link.setAttribute('href', url);
+        link.setAttribute('download', filename);
+        link.style.visibility = 'hidden';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        alert('Резервная копия создана успешно!');
       } catch (error) {
-        console.error('Ошибка расчета статистики:', error);
+        console.error('Ошибка создания резервной копии:', error);
+        alert('Ошибка при создании резервной копии');
+      }
+    }
+
+    // Обработчики форм
+    document.getElementById('addProductForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const product = {
+        id: nextId++,
+        name: document.getElementById('productName').value,
+        category: document.getElementById('productCategory').value,
+        quantity: document.getElementById('productQuantity').value,
+        purchasePrice: document.getElementById('productPurchasePrice').value,
+        salePrice: document.getElementById('productSalePrice').value,
+        photo: 'https://placehold.co/110x110/e0e0e0/666666?text=Фото',
+        date: new Date().toISOString().slice(0,10)
+      };
+      
+      currentData.products.push(product);
+      saveData();
+      renderProductsTable();
+      updateDashboard();
+      closeModal('addProductModal');
+      this.reset();
+    });
+
+    document.getElementById('addCounterpartyForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const counterparty = {
+        id: nextId++,
+        type: document.getElementById('counterpartyType').value,
+        name: document.getElementById('counterpartyName').value,
+        phone: document.getElementById('counterpartyPhone').value,
+        email: document.getElementById('counterpartyEmail').value,
+        address: document.getElementById('counterpartyAddress').value
+      };
+      
+      currentData.counterparties.push(counterparty);
+      saveData();
+      renderCounterpartiesTable();
+      closeModal('addCounterpartyModal');
+      this.reset();
+    });
+
+    document.getElementById('addSaleForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const customerId = document.getElementById('saleCustomer').value;
+      if (!customerId) {
+        alert('Выберите покупателя');
+        return;
+      }
+      
+      const items = [];
+      document.querySelectorAll('.sale-product-select').forEach((select, index) => {
+        const productId = select.value;
+        const quantity = document.querySelectorAll('.sale-quantity')[index].value;
+        const price = document.querySelectorAll('.sale-price')[index].value;
+        
+        if (productId && quantity && price) {
+          items.push({
+            productId: productId,
+            quantity: quantity,
+            price: price
+          });
+        }
+      });
+      
+      if (items.length === 0) {
+        alert('Добавьте хотя бы один товар');
+        return;
+      }
+      
+      const total = items.reduce((sum, item) => sum + (parseFloat(item.price) * parseInt(item.quantity)), 0);
+      
+      const sale = {
+        id: nextId++,
+        customerId: customerId,
+        items: items,
+        total: total,
+        date: new Date().toISOString().slice(0,10),
+        status: 'оплачен',
+        paymentMethod: document.getElementById('salePaymentMethod').value
+      };
+      
+      currentData.sales.push(sale);
+      
+      // Обновляем остатки товаров
+      items.forEach(item => {
+        const product = currentData.products.find(p => p.id == item.productId);
+        if (product) {
+          product.quantity = Math.max(0, (parseInt(product.quantity) || 0) - parseInt(item.quantity));
+        }
+      });
+      
+      saveData();
+      renderSalesOrdersTable();
+      updateDashboard();
+      closeModal('addSaleModal');
+      document.getElementById('saleItems').innerHTML = '';
+    });
+
+    document.getElementById('addPurchaseForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const supplierId = document.getElementById('purchaseSupplier').value;
+      if (!supplierId) {
+        alert('Выберите поставщика');
+        return;
+      }
+      
+      const items = [];
+      document.querySelectorAll('.purchase-product-select').forEach((select, index) => {
+        const productId = select.value;
+        const quantity = document.querySelectorAll('.purchase-quantity')[index].value;
+        const price = document.querySelectorAll('.purchase-price')[index].value;
+        
+        if (productId && quantity && price) {
+          items.push({
+            productId: productId,
+            quantity: quantity,
+            price: price
+          });
+        }
+      });
+      
+      if (items.length === 0) {
+        alert('Добавьте хотя бы один товар');
+        return;
+      }
+      
+      const total = items.reduce((sum, item) => sum + (parseFloat(item.price) * parseInt(item.quantity)), 0);
+      
+      const purchase = {
+        id: nextId++,
+        supplierId: supplierId,
+        items: items,
+        total: total,
+        date: new Date().toISOString().slice(0,10),
+        status: 'оплачен',
+        paymentMethod: document.getElementById('purchasePaymentMethod').value
+      };
+      
+      currentData.purchases.push(purchase);
+      
+      // Обновляем остатки товаров
+      items.forEach(item => {
+        const product = currentData.products.find(p => p.id == item.productId);
+        if (product) {
+          product.quantity = (parseInt(product.quantity) || 0) + parseInt(item.quantity);
+          // Обновляем закупочную цену
+          product.purchasePrice = item.price;
+        } else {
+          // Если товара нет, создаем новый
+          currentData.products.push({
+            id: nextId++,
+            name: currentData.products.find(p => p.id == item.productId)?.name || 'Новый товар',
+            category: 'Без категории',
+            quantity: item.quantity,
+            purchasePrice: item.price,
+            salePrice: parseFloat(item.price) * 1.3, // Наценка 30%
+            photo: 'https://placehold.co/110x110/e0e0e0/666666?text=Фото',
+            date: new Date().toISOString().slice(0,10)
+          });
+        }
+      });
+      
+      saveData();
+      updateDashboard();
+      closeModal('addPurchaseModal');
+      document.getElementById('purchaseItems').innerHTML = '';
+    });
+
+    // Функции CRUD (заглушки для полноты)
+    function editProduct(id) {
+      alert(`Редактирование товара ${id} - функция в разработке`);
+    }
+    
+    function deleteProduct(id) {
+      if (confirm('Удалить товар?')) {
+        currentData.products = currentData.products.filter(p => p.id != id);
+        saveData();
+        renderProductsTable();
+        updateDashboard();
+      }
+    }
+    
+    function editCounterparty(id) {
+      alert(`Редактирование контрагента ${id} - функция в разработке`);
+    }
+    
+    function deleteCounterparty(id) {
+      if (confirm('Удалить контрагента?')) {
+        currentData.counterparties = currentData.counterparties.filter(c => c.id != id);
+        saveData();
+        renderCounterpartiesTable();
+      }
+    }
+    
+    function viewSale(id) {
+      const sale = currentData.sales.find(s => s.id == id);
+      if (sale) {
+        const customer = currentData.counterparties.find(c => c.id == sale.customerId);
+        let itemsHtml = '';
+        sale.items.forEach(item => {
+          const product = currentData.products.find(p => p.id == item.productId);
+          itemsHtml += `<div>${product ? product.name : 'Неизвестно'} - ${item.quantity} шт × ${formatNumber(item.price)} ₽ = ${formatNumber(item.quantity * item.price)} ₽</div>`;
+        });
+        alert(`Заказ №${sale.id}\nПокупатель: ${customer ? customer.name : 'Неизвестно'}\nДата: ${sale.date}\nСтатус: ${sale.status}\n\nТовары:\n${itemsHtml}\n\nИтого: ${formatNumber(sale.total)} ₽`);
+      }
+    }
+    
+    function deleteSale(id) {
+      if (confirm('Удалить продажу?')) {
+        currentData.sales = currentData.sales.filter(s => s.id != id);
+        saveData();
+        renderSalesOrdersTable();
+        updateDashboard();
+      }
+    }
+
+    // Сохранение данных
+    function saveData() {
+      try {
+        const data = {
+          version: '1.0',
+          savedAt: new Date().toISOString(),
+          nextId: nextId,
+          data: currentData
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch (error) {
+        console.error('Ошибка сохранения:', error);
       }
     }
 
     // Загрузка данных
     function loadData() {
       try {
-        const tableBody = document.getElementById('tableBody');
-        tableBody.innerHTML = '';
-        
-        // Загружаем данные из localStorage
         const savedData = localStorage.getItem(STORAGE_KEY);
         if (savedData) {
           const data = JSON.parse(savedData);
-          if (data.rows && data.rows.length > 0) {
-            data.rows.forEach(rowData => {
-              const row = createRow(rowData);
-              tableBody.appendChild(row);
-            });
-            nextId = Math.max(...data.rows.map(r => parseInt(r.id))) + 1;
-            lastSaveTime = new Date(data.savedAt);
+          if (data.data) {
+            currentData = data.data;
+            nextId = data.nextId || 1;
             return;
           }
         }
         
-        // Если нет сохраненных данных, создаем первую строку
-        const newRow = createRow();
-        tableBody.appendChild(newRow);
+        // Демо-данные для первого запуска
+        currentData.products = [
+          {
+            id: 1,
+            name: "Смартфон iPhone 14",
+            category: "Электроника",
+            quantity: "15",
+            purchasePrice: "65000",
+            salePrice: "75000",
+            photo: "https://placehold.co/110x110/4361ee/ffffff?text=iPhone",
+            date: "2024-01-15"
+          },
+          {
+            id: 2,
+            name: "Кофе молотый",
+            category: "Продукты",
+            quantity: "50",
+            purchasePrice: "300",
+            salePrice: "450",
+            photo: "https://placehold.co/110x110/f72585/ffffff?text=Кофе",
+            date: "2024-01-20"
+          }
+        ];
         
+        currentData.counterparties = [
+          {
+            id: 1,
+            type: "покупатель",
+            name: "ИП Иванов",
+            phone: "+79991234567",
+            email: "ivanov@example.com",
+            address: "г. Москва"
+          },
+          {
+            id: 2,
+            type: "поставщик",
+            name: "ООО ТехноСнаб",
+            phone: "+79997654321",
+            email: "tech@example.com",
+            address: "г. Санкт-Петербург"
+          }
+        ];
+        
+        nextId = 3;
       } catch (error) {
         console.error('Ошибка загрузки:', error);
-        const tableBody = document.getElementById('tableBody');
-        tableBody.innerHTML = '';
-        const newRow = createRow();
-        tableBody.appendChild(newRow);
+        // Используем пустые данные
+        currentData = {
+          products: [],
+          counterparties: [],
+          sales: [],
+          purchases: [],
+          movements: [],
+          inventories: [],
+          writeOffs: [],
+          payments: [],
+          tasks: []
+        };
+        nextId = 1;
       }
     }
-
-    // Добавление строки
-    function addRow() {
-      const tableBody = document.getElementById('tableBody');
-      const newRow = createRow();
-      tableBody.appendChild(newRow);
-      triggerSave();
-      
-      setTimeout(() => {
-        newRow.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        const firstEditable = newRow.querySelector('.editable');
-        if (firstEditable) firstEditable.focus();
-      }, 100);
-    }
-
-    // Закрытие модального окна при клике вне его
-    window.onclick = function(event) {
-      const modal = document.getElementById('photoModal');
-      if (event.target === modal) {
-        closeModal();
-        currentPhotoCell = null;
-      }
-    };
 
     // Инициализация
     document.addEventListener('DOMContentLoaded', function() {
       loadData();
+      updateDashboard();
       
-      // Настройка автоматического сохранения
+      // Автоматическое сохранение
       autoSaveTimer = setInterval(saveData, AUTO_SAVE_INTERVAL);
       
-      // Обработка закрытия вкладки
-      window.addEventListener('beforeunload', saveData);
-      
-      // Показ инструкции при первом запуске
-      if (!localStorage.getItem('manager_visited')) {
-        setTimeout(() => {
-          alert('Добро пожаловать в Мой Товарный Менеджер!\n\n✅ Все данные автоматически сохраняются\n✅ Нажмите на фото → выберите действие в модальном окне\n✅ Используйте "Резервная копия" для сохранения на телефон\n✅ Добавьте эту страницу на главный экран для быстрого доступа');
-        }, 1000);
-        localStorage.setItem('manager_visited', 'true');
-      }
+      // Закрытие модальных окон по клику вне их
+      document.querySelectorAll('.modal').forEach(modal => {
+        modal.addEventListener('click', function(e) {
+          if (e.target === modal) {
+            closeModal(modal.id);
+          }
+        });
+      });
     });
   </script>
 </body>
